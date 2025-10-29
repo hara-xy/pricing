@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HARA-XY - Pricing Plans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+      color: #1F2937;
+      padding: 64px 24px;
+      min-height: 100vh;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 64px;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .header p {
+      font-size: 18px;
+      color: #D1D5DB;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .pricing-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .plan {
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      width: 100%;
+      max-width: 380px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid #E5E7EB;
+    }
+
+    .plan:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+      border-color: #F59E0B;
+    }
+
+    .plan.featured {
+      border: 2px solid #F59E0B;
+      transform: scale(1.05);
+    }
+
+    .plan.featured::before {
+      content: "MOST POPULAR";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+      color: #000000;
+      padding: 6px 20px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .plan-header {
+      margin-bottom: 8px;
+    }
+
+    .plan-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: #1F2937;
+      margin-bottom: 0;
+    }
+
+    .plan-subtitle {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      color: #6B7280;
+    }
+
+    .price {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid #F8F9FA;
+    }
+
+    .price-amount {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      color: #000000;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .price-period {
+      font-size: 14px;
+      color: #6B7280;
+      font-weight: 400;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 32px;
+      flex-grow: 1;
+    }
+
+    .features li {
+      margin-bottom: 16px;
+      font-size: 16px;
+      line-height: 1.6;
+      padding-left: 32px;
+      position: relative;
+      color: #1F2937;
+    }
+
+    .features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      background: #10B981;
+      color: #FFFFFF;
+      font-weight: bold;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .btn-get-started {
+      background: linear-gradient(135deg, #1F2937 0%, #374151 100%);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      padding: 16px 24px;
+      width: 100%;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(31, 41, 55, 0.3);
+    }
+
+    .btn-get-started:hover {
+      background: linear-gradient(135deg, #000000 0%, #1F2937 100%);
+      box-shadow: 0 8px 24px rgba(31, 41, 55, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-get-started:active {
+      transform: translateY(0);
+    }
+
+    .plan.featured .btn-get-started {
+      background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+      color: #000000;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+
+    .plan.featured .btn-get-started:hover {
+      background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .plan {
+      animation: fadeInUp 0.8s ease backwards;
+    }
+
+    .plan:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .plan:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .plan:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @media (max-width: 1024px) {
+      body {
+        padding: 48px 16px;
+      }
+
+      .header h1 {
+        font-size: 40px;
+      }
+
+      .header p {
+        font-size: 16px;
+      }
+
+      .pricing-container {
+        gap: 24px;
+      }
+
+      .plan.featured {
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 32px 16px;
+      }
+
+      .header h1 {
+        font-size: 32px;
+      }
+
+      .header {
+        margin-bottom: 48px;
+      }
+
+      .plan {
+        max-width: 100%;
+        padding: 24px;
+      }
+
+      .plan-header h2 {
+        font-size: 28px;
+      }
+
+      .price-amount {
+        font-size: 36px;
+      }
+
+      .features li {
+        font-size: 14px;
+        padding-left: 28px;
+      }
+
+      .features li::before {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Choose Your Perfect Plan</h1>
+    <p>Transform your business with our enterprise IT solutions. Flexible pricing for every stage of your journey.</p>
+  </div>
+
+  <!-- Modal Form -->
+  <div id="modalForm" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto;">
+      <div style="padding: 30px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2 style="font-family: 'Poppins', sans-serif; color: #1F2937; margin: 0;">Get Started</h2>
+          <button id="closeModal" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #6B7280;">&times;</button>
+        </div>
+        
+        <form id="serviceForm" style="display: grid; gap: 20px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+              <label for="name" style="display: block; margin-bottom: 8px; font-weight: 500; color: #1F2937;">Full Name *</label>
+              <input type="text" id="name" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 16px;">
+            </div>
+            <div>
+              <label for="number" style="display: block; margin-bottom: 8px; font-weight: 500; color: #1F2937;">Phone Number *</label>
+              <input type="tel" id="number" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 16px;">
+            </div>
+          </div>
+          
+          <div>
+            <label for="email" style="display: block; margin-bottom: 8px; font-weight: 500; color: #1F2937;">Email Address *</label>
+            <input type="email" id="email" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 16px;">
+          </div>
+          
+          <div>
+            <label for="plan" style="display: block; margin-bottom: 8px; font-weight: 500; color: #1F2937;">Required Plan *</label>
+            <select id="plan" required style="width: 100%; padding: 12px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 16px; background: #FFFFFF;">
+              <option value="">Select a Plan</option>
+              <option value="Starter">Starter - ₹9,999</option>
+              <option value="Business">Business - ₹24,999</option>
+              <option value="Enterprise">Enterprise - ₹59,999</option>
+            </select>
+          </div>
+          
+          <button type="submit" style="background: linear-gradient(135deg, #1F2937 0%, #374151 100%); color: #FFFFFF; font-weight: 600; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; padding: 16px 24px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 12px rgba(31, 41, 55, 0.3);">
+            Submit Request
+          </button>
+          
+          <div id="formMessage" style="display: none; padding: 15px; border-radius: 8px; text-align: center;"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <section class="pricing-container" aria-label="Pricing Plans">
+    <article class="plan" aria-labelledby="starter-title">
+      <div class="plan-header">
+        <h2 id="starter-title">Starter</h2>
+      </div>
+      <p class="plan-subtitle">For Individuals & Small Projects</p>
+      <div class="price">
+        <span class="price-amount">₹9,999</span>
+        <span class="price-period">one-time payment</span>
+      </div>
+      <ul class="features">
+        <li>7-page static website</li>
+        <li>Mobile-responsive design</li>
+        <li>1-year domain & hosting</li>
+        <li>Contact form integration</li>
+        <li>SEO optimization</li>
+        <li>1-year technical support</li>
+        <li>And much more...</li>
+      </ul>
+      <a href="#" class="btn-get-started" data-plan="Starter" role="button" aria-label="Get Started with Starter Plan">Get Started</a>
+    </article>
+
+    <article class="plan featured" aria-labelledby="business-title">
+      <div class="plan-header">
+        <h2 id="business-title">Business</h2>
+      </div>
+      <p class="plan-subtitle">For Growing Startups</p>
+      <div class="price">
+        <span class="price-amount">₹24,999</span>
+        <span class="price-period">one-time payment</span>
+      </div>
+      <ul class="features">
+        <li>10-page dynamic website</li>
+        <li>Content Management System</li>
+        <li>WhatsApp API integration</li>
+        <li>Basic Android app (WebView)</li>
+        <li>Pre-built SaaS tools (CRM/Leads)</li>
+        <li>Advanced analytics</li>
+        <li>1-year premium support</li>
+        <li>And much more...</li>
+      </ul>
+      <a href="#" class="btn-get-started" data-plan="Business" role="button" aria-label="Get Started with Business Plan">Get Started</a>
+    </article>
+
+    <article class="plan" aria-labelledby="enterprise-title">
+      <div class="plan-header">
+        <h2 id="enterprise-title">Enterprise</h2>
+      </div>
+      <p class="plan-subtitle">For Large Organizations</p>
+      <div class="price">
+        <span class="price-amount">₹59,999</span>
+        <span class="price-period">one-time payment</span>
+      </div>
+      <ul class="features">
+        <li>Custom ERP/E-commerce platform</li>
+        <li>Native Android + iOS apps</li>
+        <li>Custom SaaS dashboard</li>
+        <li>Admin panel with role management</li>
+        <li>Cloud infrastructure setup</li>
+        <li>Priority support & maintenance</li>
+        <li>1-year premium support</li>
+        <li>And much more...</li>
+      </ul>
+      <a href="#" class="btn-get-started" data-plan="Enterprise" role="button" aria-label="Get Started with Enterprise Plan">Get Started</a>
+    </article>
+  </section>
+  
+  <script>
+    // Telegram Service Implementation
+    const TELEGRAM_BOT_TOKEN = '7918152804:AAEfqKOSPdTW26F1OpWBhn3onVP3pk-6Jgs';
+    let CHAT_ID = '-4804422926'; // Updated with your specified chat ID
+
+    class TelegramService {
+      static async sendMessage(message) {
+        const messageData = new URLSearchParams();
+        messageData.append('chat_id', CHAT_ID);
+        messageData.append('text', message);
+        messageData.append('parse_mode', 'Markdown');
+
+        try {
+          const response = await fetch(
+            `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+              },
+              body: messageData,
+            }
+          );
+
+          const data = await response.json();
+          if (!data.ok) {
+            throw new Error(data.description || 'Failed to send message');
+          }
+          
+          return data;
+        } catch (error) {
+          throw new Error(`Error sending message: ${error.message}`);
+        }
+      }
+
+      static async sendServiceRequest(serviceData) {
+        const { name, number, plan, email } = serviceData;
+        
+        // Create a formatted message
+        const message = `*New Service Request*
+        
+*Name:* ${name}
+*Phone:* ${number}
+*Email:* ${email}
+*Plan:* ${plan}`;
+        
+        try {
+          return await this.sendMessage(message);
+        } catch (error) {
+          console.error('Error sending service request:', error);
+          throw error;
+        }
+      }
+    }
+
+    // Modal functionality
+    const modal = document.getElementById('modalForm');
+    const closeModalBtn = document.getElementById('closeModal');
+    const getStartedButtons = document.querySelectorAll('.btn-get-started');
+
+    // Open modal and set plan when clicking Get Started buttons
+    getStartedButtons.forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const plan = this.getAttribute('data-plan');
+        document.getElementById('plan').value = plan;
+        modal.style.display = 'flex';
+      });
+    });
+
+    // Close modal
+    closeModalBtn.addEventListener('click', function() {
+      modal.style.display = 'none';
+    });
+
+    // Close modal when clicking outside the form
+    window.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // Form submission handler
+    document.getElementById('serviceForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const form = this;
+      const submitButton = form.querySelector('button[type="submit"]');
+      const messageDiv = document.getElementById('formMessage');
+      
+      // Get form values
+      const formData = {
+        name: document.getElementById('name').value,
+        number: document.getElementById('number').value,
+        email: document.getElementById('email').value,
+        plan: document.getElementById('plan').value
+      };
+      
+      // Disable submit button and show loading state
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+      
+      try {
+        // Send data to Telegram
+        await TelegramService.sendServiceRequest(formData);
+        
+        // Show success message
+        messageDiv.style.display = 'block';
+        messageDiv.style.backgroundColor = '#10B981';
+        messageDiv.style.color = '#FFFFFF';
+        messageDiv.textContent = 'Request sent successfully! We will contact you shortly.';
+        
+        // Reset form
+        form.reset();
+        
+        // Close modal after a delay
+        setTimeout(() => {
+          modal.style.display = 'none';
+          messageDiv.style.display = 'none';
+        }, 2000);
+      } catch (error) {
+        // Show error message
+        messageDiv.style.display = 'block';
+        messageDiv.style.backgroundColor = '#EF4444';
+        messageDiv.style.color = '#FFFFFF';
+        messageDiv.textContent = 'Error sending request. Please try again.';
+        console.error('Error:', error);
+      } finally {
+        // Re-enable submit button
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit Request';
+      }
+    });
+  </script>
+</body>
+</html>
